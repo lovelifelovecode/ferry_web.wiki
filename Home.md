@@ -1,19 +1,20 @@
-需注意因使用到了json类型的字段，因此MySQL需是5.7以上的版本。
-
-MySQL > 5.7
-
-Go >= 1.14
-
-Redis
-
-node >= v12 （稳定版本）
-
-npm >= v6.14.8
+> 需注意因使用到了json类型的字段，因此MySQL需是5.7以上的版本。
+>
+> MySQL > 5.7
+>
+> Go >= 1.14
+>
+> Redis
+>
+> node >= v12 （稳定版本）
+>
+> npm >= v6.14.8
 
 若是安装出错，请先确认redis及MySQL是否安装配置成功，若是还有问题，可在群内提问。
 
 本地文件上传地址
 
+```go
 # 默认上传图片
 http://ipaddress:port/api/v1/public/uploadFile
 
@@ -23,12 +24,17 @@ http://ipaddress:port/api/v1/public/uploadFile?file_type=files
 # 注意
 ipaddress 需要配置成你程序访问的地址，域名或者IP。
 port 后端程序监听的端口。
-Go编译超时
+```
+
+## Go编译超时
+
 若出现Go语言编译超时，请先配置代理，推荐配置《使用[goproxy](https://fdevops.com/tag/goproxy)》。
 
 https://fdevops.com/2020/03/22/fix-go-get
 
-配置文件介绍
+## 配置文件介绍
+
+```go
 script:
   path: ./static/scripts
 settings:
@@ -88,9 +94,13 @@ settings:
   ssl:
     key: keystring
     pem: temp/pem.pem
-本地开发
+```
+
+## 本地开发
+
 后端程序启动：
 
+```go
 # 1. 拉取代码，以下命令二选一即可：
 git clone https://github.com/lanyulei/ferry.git
 git clone https://gitee.com/yllan/ferry.git
@@ -118,8 +128,11 @@ go run main.go server -c=config/settings.dev.yml
 
 # 8. 热加载方式启动
 air
+```
+
 前端程序启动：
 
+```go
 # 1. 拉取代码，以下命令二选一即可：
 git clone https://github.com/lanyulei/ferry_web.git
 git clone https://gitee.com/yllan/ferry_web.git
@@ -141,9 +154,13 @@ cnpm install
 npm run dev
 
 # 5. 访问http://localhost:9527，是否可正常访问
-部署线上
+```
+
+## 部署线上
+
 后端部署：
 
+```go
 # 1. 拉取代码，以下命令二选一即可：
 git clone https://github.com/lanyulei/ferry.git
 git clone https://gitee.com/yllan/ferry.git
@@ -174,8 +191,11 @@ create database ferry charset 'utf8mb4';
 
 # 8. 启动程序，推荐通过"进程管理工具"进行启动维护
 nohup ./ferry server -c=config/settings.yml > /dev/null 2>&1 &
+```
+
 前端部署：
 
+```go
 # 1. 拉取代码，以下命令二选一即可：
 git clone https://github.com/lanyulei/ferry_web.git
 git clone https://gitee.com/yllan/ferry_web.git
@@ -201,8 +221,11 @@ VUE_APP_BASE_API = 'https://fdevops.com:8001'  # 修改为您自己的域名
 npm run build:prod
 
 # 6. nginx配置，根据业务自行调整即可
+```
+
 nginx配置演示：
 
+```go
 server {
   listen 8001; # 监听端口
   server_name fdevops.com:8001; # 域名可以有多个，用空格隔开
@@ -273,3 +296,4 @@ server {
     root html;
   }
 }
+```
